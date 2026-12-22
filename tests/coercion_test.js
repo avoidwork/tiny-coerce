@@ -58,16 +58,16 @@ describe("Testing deep structure coercion", () => {
 	});
 
 	test("It should coerce JSON string", () => {
-		assert.strictEqual(coerce(JSON.stringify(object), true).a.b, 50, "Should be `50`");
+		assert.strictEqual(coerce(JSON.stringify(object), {deep: true}).a.b, 50, "Should be `50`");
 	});
 
 	test("It should coerce object", () => {
-		assert.strictEqual(coerce(object, true).a.b, 50, "Should be `50`");
+		assert.strictEqual(coerce(object, {deep: true}).a.b, 50, "Should be `50`");
 	});
 
 	test("It should coerce array", () => {
 		const arr = ["1", "2", "3"];
-		const result = coerce(arr, true);
+		const result = coerce(arr, {deep: true});
 		assert.strictEqual(result[0], 1);
 		assert.strictEqual(result[1], 2);
 		assert.strictEqual(result[2], 3);
@@ -75,9 +75,14 @@ describe("Testing deep structure coercion", () => {
 
 	test("It should coerce nested array in object", () => {
 		const obj = {items: ["10", "20"]};
-		const result = coerce(obj, true);
+		const result = coerce(obj, {deep: true});
 		assert.strictEqual(result.items[0], 10);
 		assert.strictEqual(result.items[1], 20);
+	});
+
+	test("It should return non-object as-is in deep mode", () => {
+		assert.strictEqual(coerce(42, {deep: true}), 42);
+		assert.strictEqual(coerce(null, {deep: true}), null);
 	});
 });
 
@@ -100,12 +105,12 @@ describe("Testing BigInt coercion", () => {
 
 	test("should coerce BigInt in deep mode", () => {
 		const obj = { big: "12345n" };
-		assert.strictEqual(coerce(obj, true).big, BigInt(12345));
+		assert.strictEqual(coerce(obj, {deep: true}).big, BigInt(12345));
 	});
 
 	test("should coerce BigInt in array in deep mode", () => {
 		const arr = ["1n", "2n", "3n"];
-		const result = coerce(arr, true);
+		const result = coerce(arr, {deep: true});
 		assert.strictEqual(result[0], BigInt(1));
 		assert.strictEqual(result[1], BigInt(2));
 		assert.strictEqual(result[2], BigInt(3));
@@ -154,11 +159,11 @@ describe("Testing non-string fallback", () => {
 describe("Testing options", () => {
 	test("Should enforce maxStringSize", () => {
 		const longString = "a".repeat(100001);
-		assert.throws(() => coerce(longString, false, {maxStringSize: 100000}), /exceeds maximum size/);
+		assert.throws(() => coerce(longString, {maxStringSize: 100000}), /exceeds maximum size/);
 	});
 
 	test("Should enforce maxDepth", () => {
 		const nested = {a: {b: {c: {d: {e: "1"}}}}};
-		assert.throws(() => coerce(nested, true, {maxDepth: 3}), /exceeded/);
+		assert.throws(() => coerce(nested, {deep: true, maxDepth: 3}), /exceeded/);
 	});
 });

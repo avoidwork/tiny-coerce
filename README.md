@@ -46,6 +46,12 @@ coerce('{"a":1}');     // {a: 1}
 coerce("[1,2,3]");     // [1, 2, 3]
 coerce('"hello"');     // "hello"
 
+// BigInt coercion (trailing "n")
+coerce("123n");        // 123n (BigInt)
+
+// Deep coercion of nested values
+coerce({a: {b: "50"}}, {deep: true});  // {a: {b: 50}}
+
 // With options
 coerce("true", {maxStringSize: 1000});
 ```
@@ -60,6 +66,8 @@ Coerces a string value to its appropriate JavaScript type.
 
 - `arg` {*} - The value to coerce
 - `options` {Object} (default: `{}`) - Coercion options
+  - `deep` {boolean} (default: `false`) - Recursively coerce nested values in objects and arrays
+  - `maxDepth` {number} (default: `100`) - Maximum recursion depth for deep coercion
   - `maxStringSize` {number} (default: `100000`) - Maximum string size in bytes
 
 **Returns:** {*} - The coerced value
@@ -68,6 +76,7 @@ Coerces a string value to its appropriate JavaScript type.
 
 Throws an `Error` if:
 - The string exceeds `maxStringSize`
+- Deep coercion exceeds `maxDepth`
 
 **Coerced Types:**
 
@@ -78,8 +87,11 @@ Throws an `Error` if:
 | `"null"`, `"NULL"`, `"Null"` | `null` | Case-insensitive |
 | `"undefined"` | `undefined` | Exact match |
 | `"123"`, `"3.14"` | `123`, `3.14` | Any numeric string |
+| `"123n"`, `"-456n"` | `123n`, `-456n` | BigInt literals (trailing `n`); avoids Number precision loss |
 | `'{"a":1}'` | `{a: 1}` | Objects and arrays |
 | `'"hello"'` | `"hello"` | JSON strings |
+
+Note: numeric strings without a trailing `n` coerce to `Number` (subject to IEEE 754 precision limits). Use the `n` suffix to preserve arbitrary-precision integers as `BigInt`.
 
 ## Testing
 
@@ -115,7 +127,7 @@ See [docs/TECHNICAL.md](https://github.com/avoidwork/tiny-coerce/tree/master/doc
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes
 4. Run tests (`npm test`)
-5. Commit your changes (`git commit --no-verify -m 'Add amazing feature'`)
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
 6. Push to the branch (`git push origin feature/amazing-feature`)
 7. Open a Pull Request
 
