@@ -116,9 +116,9 @@ See `coverage.txt` for the latest coverage report.
 
 See the in-depth documentation:
 
-- [API Reference](docs/API.md) — full parameter and return documentation
-- [Technical Design](docs/TECHNICAL.md) — architecture, coercion pipeline, security considerations, performance characteristics
-- [Code Style Guide](docs/CODE_STYLE.md) — conventions for contributing
+- [API Reference](https://github.com/avoidwork/tiny-coerce/blob/master/docs/API.md) — full parameter and return documentation
+- [Technical Design](https://github.com/avoidwork/tiny-coerce/blob/master/docs/TECHNICAL.md) — architecture, coercion pipeline, security considerations, performance characteristics
+- [Code Style Guide](https://github.com/avoidwork/tiny-coerce/blob/master/docs/CODE_STYLE.md) — conventions for contributing
 
 ## Contributing
 
