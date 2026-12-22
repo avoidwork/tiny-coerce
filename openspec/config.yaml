@@ -1,0 +1,36 @@
+schema: spec-driven
+
+context: |
+  tiny-coerce is a zero-dependency string coercion library published to npm
+  (ESM + CJS dual bundles via rollup). Public API is a single function:
+  coerce(arg, options) with options {deep, maxDepth, maxStringSize}.
+  Constraints an agent cannot infer from the code alone:
+  - The project enforces 100% code coverage (line, branch, functions).
+    Every new behavior requires tests; coverage.txt must stay current.
+  - Breaking changes to the public API require a major version bump and a
+    BREAKING CHANGE footer in the commit message.
+  - Byte size checks must use TextEncoder, never string length (code points
+    != bytes).
+  - The public signature must stay coerce(arg, options); recursion state
+    lives in the private _coerce and must never leak into the public API.
+  - README.md is published to npmjs.com: use absolute GitHub URLs for any
+    links to docs/, never relative paths.
+
+rules:
+  proposal:
+    - State explicitly whether the change is breaking to the public API
+    - Always state what is out of scope
+  specs:
+    - Every requirement must be testable with node --test and node:assert
+    - Include error/throw behavior in requirements, not just happy paths
+  tasks:
+    - Include a task to update README.md and docs/ when behavior changes
+    - Include a task to run npm run coverage and keep coverage.txt at 100%
+
+operations:
+  apply:
+    guidance:
+      - Run npm run lint and npm test before marking tasks complete
+  archive:
+    guidance:
+      - Summarize the archive outcome before finishing
