@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/tiny-coerce.svg)](https://www.npmjs.com/package/tiny-coerce)
 [![npm downloads](https://img.shields.io/npm/dm/tiny-coerce.svg)](https://www.npmjs.com/package/tiny-coerce)
-[![Build Status](https://github.com/avoidwork/tiny-coerce/actions/workflows/node.js.yml/badge.svg)](https://github.com/avoidwork/tiny-coerce/actions)
+[![Build Status](https://github.com/avoidwork/tiny-coerce/actions/workflows/ci.yml/badge.svg)](https://github.com/avoidwork/tiny-coerce/actions/workflows/ci.yml)
 
 Tiny coercion library for Client or Server. Converts string values to their appropriate JavaScript types (boolean, null, undefined, number, object, array).
 
