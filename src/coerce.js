@@ -9,6 +9,8 @@ import {
 	isUndefined,
 } from "./helpers.js";
 
+const encoder = new TextEncoder();
+
 /**
  * Walks through an array or object and coerces each value
  * @private
@@ -24,13 +26,17 @@ function _walk(arg, options, depth) {
 		throw new Error(`Maximum recursion depth of ${maxDepth} exceeded`);
 	}
 
+	if (!isObjectOrArray(arg)) {
+		return arg;
+	}
+
 	const array = Array.isArray(arg);
 	const x = array ? arg : Object.keys(arg);
 	const result = array ? [] : {};
 
 	for (let i = 0; i < x.length; i++) {
 		const key = array ? i : x[i];
-		result[key] = coerce(arg[key], true, options, depth + 1);
+		result[key] = _coerce(arg[key], true, options, depth + 1);
 	}
 
 	return result;
@@ -38,16 +44,15 @@ function _walk(arg, options, depth) {
 
 /**
  * Coerces a string value to its appropriate type
+ * @private
  * @param {*} arg - The value to coerce
- * @param {boolean} [deep=false] - Whether to recursively coerce nested values
- * @param {Object} [options={}] - Coercion options
- * @param {number} [options.maxDepth=100] - Maximum recursion depth
- * @param {number} [options.maxStringSize=100000] - Maximum string size in bytes
- * @param {number} [depth=0] - Current recursion depth (internal use)
+ * @param {boolean} deep - Whether to recursively coerce nested values
+ * @param {Object} options - Coercion options
+ * @param {number} depth - Current recursion depth
  * @returns {*} The coerced value
  * @throws {Error} If max depth is exceeded or string exceeds max size
  */
-export function coerce(arg, deep = false, options = {}, depth = 0) {
+function _coerce(arg, deep, options, depth) {
 	const { maxStringSize = MAX_STRING_SIZE } = options;
 
 	if (typeof arg !== STRING) {
@@ -59,7 +64,7 @@ export function coerce(arg, deep = false, options = {}, depth = 0) {
 
 	const value = arg.trim();
 
-	if (new TextEncoder().encode(value).length > maxStringSize) {
+	if (value.length > maxStringSize || encoder.encode(value).length > maxStringSize) {
 		throw new Error(`String exceeds maximum size of ${maxStringSize} bytes`);
 	}
 
@@ -110,4 +115,18 @@ export function coerce(arg, deep = false, options = {}, depth = 0) {
 		}
 		throw e;
 	}
+}
+
+/**
+ * Coerces a string value to its appropriate JavaScript type
+ * @param {*} arg - The value to coerce
+ * @param {Object} [options={}] - Coercion options
+ * @param {boolean} [options.deep=false] - Whether to recursively coerce nested values
+ * @param {number} [options.maxDepth=100] - Maximum recursion depth
+ * @param {number} [options.maxStringSize=100000] - Maximum string size in bytes
+ * @returns {*} The coerced value
+ * @throws {Error} If max depth is exceeded or string exceeds max size
+ */
+export function coerce(arg, options = {}) {
+	return _coerce(arg, options.deep === true, options, 0);
 }
