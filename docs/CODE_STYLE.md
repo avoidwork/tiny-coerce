@@ -103,15 +103,15 @@ All exported functions must have JSDoc comments:
 
 ```javascript
 /**
- * Coerces a string value to its appropriate type
+ * Coerces a string value to its appropriate JavaScript type
  * @param {*} arg - The value to coerce
- * @param {boolean} [deep=false] - Whether to recursively coerce nested values
  * @param {Object} [options={}] - Coercion options
+ * @param {boolean} [options.deep=false] - Whether to recursively coerce nested values
  * @param {number} [options.maxDepth=100] - Maximum recursion depth
  * @param {number} [options.maxStringSize=100000] - Maximum string size in bytes
  * @returns {*} The coerced value
  */
-export function coerce(arg, deep = false, options = {}) {
+export function coerce(arg, options = {}) {
   // ...
 }
 ```
@@ -133,16 +133,18 @@ const value = arg.trim(); // trim the value
 ```
 
 ### Private Functions
-Prefix internal functions with no special notation, but document as `@private`:
+Prefix internal functions with `_` and document as `@private`:
 
 ```javascript
 /**
  * Walks through an array or object and coerces each value
  * @private
  * @param {Array|Object} arg - The array or object to walk
+ * @param {Object} options - Coercion options
+ * @param {number} depth - Current recursion depth
  * @returns {Array|Object} New structure with coerced values
  */
-function walk(arg, options, coerceFn, depth = 0) {
+function _walk(arg, options, depth) {
   // ...
 }
 ```
@@ -155,10 +157,12 @@ function walk(arg, options, coerceFn, depth = 0) {
 - Include **context** in error messages
 
 ```javascript
-if (value.length > maxStringSize) {
+if (encoder.encode(value).length > maxStringSize) {
   throw new Error(`String exceeds maximum size of ${maxStringSize} bytes`);
 }
 ```
+
+Measure byte size with `TextEncoder`, not `value.length` — the latter counts code points, not bytes.
 
 ### Catching Errors
 - **Catch specifically**: Handle expected errors, let unexpected ones propagate
@@ -238,8 +242,8 @@ Closes #123
 ```
 
 ### Commit Scope
-- Use `--no-verify` to skip husky hooks during development
 - Keep commits focused and atomic
+- Let the husky pre-commit hook run; rely on CI for full verification
 
 ## Review Checklist
 

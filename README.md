@@ -114,12 +114,11 @@ See `coverage.txt` for the latest coverage report.
 
 ## Technical Details
 
-See [docs/TECHNICAL.md](https://github.com/avoidwork/tiny-coerce/tree/master/docs/TECHNICAL.md) for in-depth technical documentation covering:
+See the in-depth documentation:
 
-- Architecture and module structure
-- Type coercion pipeline
-- Security considerations
-- Performance characteristics
+- [API Reference](https://github.com/avoidwork/tiny-coerce/blob/master/docs/API.md) — full parameter and return documentation
+- [Technical Design](https://github.com/avoidwork/tiny-coerce/blob/master/docs/TECHNICAL.md) — architecture, coercion pipeline, security considerations, performance characteristics
+- [Code Style Guide](https://github.com/avoidwork/tiny-coerce/blob/master/docs/CODE_STYLE.md) — conventions for contributing
 
 ## Contributing
 
